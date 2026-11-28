@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* ── "Ganga Dawn" design system: a mature, academic palette ─────
+   navy    = deep academic navy      (primary dark)
+   saffron = burnt saffron           (primary accent)
+   gold    = antique gold            (secondary accent)
+   ganga   = river teal              (fresh accent)
+   plum    = slate indigo            (soft accent)
+   cream   = warm paper              (background)                */
+
+@theme {
+  --color-navy-950: #08132a;
+  --color-navy-900: #0e1d3d;
+  --color-navy-800: #162b56;
+  --color-navy-700: #213b6e;
+  --color-navy-600: #33528f;
+  --color-saffron-600: #b9501b;
+  --color-saffron-500: #d9662a;
+  --color-saffron-400: #e88b55;
+  --color-saffron-100: #f8e6d9;
+  --color-gold-500: #b98c25;
+  --color-gold-400: #d6ac4b;
+  --color-gold-200: #f3e6c3;
+  --color-ganga-600: #0f6b66;
+  --color-ganga-500: #1a8a82;
+  --color-ganga-100: #d9eeeb;
+  --color-plum-500: #5a5fae;
+  --color-plum-400: #8288c9;
+  --color-plum-100: #e7e8f5;
+  --color-cream-50: #faf8f4;
+  --color-cream-100: #f3efe7;
+  --color-cream-200: #e5ddcf;
+  --color-ink: #0e1d3d;
+  --color-muted: #59617a;
+
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-sans: var(--font-dmsans), system-ui, sans-serif;
+  --font-hand: var(--font-instrument), Georgia, serif;
+  --font-deva: var(--font-devanagari), serif;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-marquee-rev: marquee 38s linear infinite reverse;
+  --animate-marquee-slow: marquee 90s linear infinite;
+  --animate-marquee-slow-rev: marquee 90s linear infinite reverse;
+  --animate-kenburns: kenburns 18s ease-in-out infinite alternate;
+  --animate-spin-slow: spin 50s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-bob: bob 4s ease-in-out infinite;
+  --animate-wave: wave 14s linear infinite;
+  --animate-drift: drift 28s linear infinite;
+  --animate-twinkle: twinkle 2.6s ease-in-out infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes kenburns {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-6px) rotate(3deg); }
+  }
+  @keyframes wave {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes drift {
+    from { transform: translateX(-10vw); }
+    to { transform: translateX(110vw); }
+  }
+  @keyframes twinkle {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    50% { transform: scale(0.75) rotate(20deg); opacity: 0.6; }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream-50);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-gold-400);
+  color: var(--color-navy-950);
+}
+
+/* "font-hand" is an elegant serif italic used for small accent lines. */
+.font-hand {
+  font-style: italic;
+}
+
+/* Italic accents inside display headings switch to the elegant serif. */
+.font-display .italic,
+.font-display.italic {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+@utility container-x {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 640px) { padding-inline: 1.5rem; }
+  @media (width >= 1024px) { padding-inline: 2rem; }
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility bg-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@utility bg-dots {
+  background-image: radial-gradient(rgba(14, 29, 61, 0.07) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+@utility bg-mandala {
+  background-image:
+    radial-gradient(circle at center, transparent 0 38%, rgba(255, 201, 60, 0.16) 38.5% 39%, transparent 39.5%),
+    radial-gradient(circle at center, transparent 0 58%, rgba(255, 201, 60, 0.12) 58.5% 59%, transparent 59.5%),
+    radial-gradient(circle at center, transparent 0 78%, rgba(255, 201, 60, 0.09) 78.5% 79%, transparent 79.5%);
+}
+
+@utility bg-sunrise {
+  background: linear-gradient(180deg, #e6ecf7 0%, #eef0f4 35%, #f6e9d9 72%, #f7ecd2 100%);
+}
+
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+}
+
+@utility prose-school {
+  & p { margin-block: 1rem; line-height: 1.85; color: var(--color-muted); font-size: 1.07rem; }
+  & p:first-child { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
