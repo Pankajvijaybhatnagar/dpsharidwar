@@ -29,10 +29,16 @@ export const motto = {
 };
 
 export const visionMission = {
+  visionTagline: "Educating Minds, Enriching Lives, Empowering Generations.",
+  vision: [
+    "To be a leading Centre of educational excellence, empowering students with advanced knowledge, critical thinking, innovation and strong ethical values to become confident leaders and responsible global citizens.",
+    "To create an educational environment where dreams take flight, talents flourish, knowledge grows and every student becomes an inspiration to society.",
+  ],
+  missionTagline: "Empowering Every Learner with Knowledge, Enriching Every Mind with Values, and Preparing Every Student for a Brighter Tomorrow.",
+  mission:
+    "Our mission is to provide quality, inclusive and future-oriented education that nurtures intellectual growth, develops strong moral values, encourages innovation and builds essential life skills. We are committed to creating a supportive learning environment where every student is empowered to achieve academic excellence, pursue higher education and become a confident, responsible and successful global citizen.",
   objective:
     "Our primary objective is value-based, holistic and quality education that nurtures children intellectually, physically, mentally, morally, socially and spiritually.",
-  aim:
-    "We aim to equip students with the knowledge, skills, values and abilities to contribute meaningfully to society and the nation.",
   qualities: [
     "Good conduct", "Discipline", "Self-confidence", "Self-reliance", "Leadership", "Sensitivity",
     "Tolerance", "Cooperation", "Patriotism", "Compassion", "Social responsibility",
@@ -42,6 +48,53 @@ export const visionMission = {
     { title: "Regard for parents", text: "Valuing the family as a child's first school." },
     { title: "Friendship among peers", text: "Growing together through kindness and cooperation." },
   ],
+};
+
+// Child Protection & POCSO Committee, Academic Session 2026–27.
+export const pocso = {
+  session: "2026–27",
+  commitment: [
+    "At Haridwar DPS, the safety, dignity and well-being of every child are our highest priorities.",
+    "The school follows a zero-tolerance approach towards child abuse, harassment, exploitation, bullying and any form of misconduct against children.",
+    "The school has constituted a POCSO Committee in accordance with the Protection of Children from Sexual Offences (POCSO) Act, 2012, to promote a safe, secure and child-friendly learning environment.",
+  ],
+  objectives: [
+    "To ensure the safety and protection of every student.",
+    "To create awareness about good touch and bad touch and personal safety.",
+    "To educate students about their rights and safe behaviour.",
+    "To provide a safe platform for reporting concerns or complaints.",
+    "To sensitise teachers and staff regarding child protection.",
+    "To ensure that any suspected offence is reported to the appropriate authorities as required by law.",
+  ],
+  members: [
+    { wing: "Primary", names: ["Ms. Sapna Saini", "Ms. Rashmi Arya"] },
+    { wing: "Middle Wing", names: ["Ms. Swati", "Ms. Manisha Chauhan"] },
+    { wing: "Senior Wing", names: ["Ms. Priya Chauhan", "Mr. Himanshu Belwal"] },
+  ],
+  reporting: [
+    "Students, parents and staff members may approach the school authorities or the designated Child Protection Committee to report any safety concern.",
+    "All concerns will be handled sensitively and confidentially, with due regard to the child’s safety and dignity.",
+    "Where information or apprehension of an offence under the POCSO Act arises, the matter shall be reported to the Special Juvenile Police Unit (SJPU) or local police as required under Section 19 of the POCSO Act.",
+  ],
+  promise:
+    "Every child deserves to feel safe, respected, protected and valued. Together, we are committed to creating a secure environment where every child can learn, grow and flourish without fear.",
+};
+
+export const pta = {
+  tagline: "A Strong Partnership Today, A Successful Generation Tomorrow.",
+  subline: "Together We Build, Together We Inspire, Together We Shape the Future.",
+  paragraphs: [
+    "The Parent-Teacher Association (PTA) is a vital partnership between parents and educators, united by a shared commitment to the academic excellence, holistic development and bright future of every child.",
+    "We strongly believe that a child’s success is not built by the school alone; it is shaped through the collective efforts of parents, teachers and the institution. The PTA provides a meaningful platform for open communication, mutual understanding, active participation and collaborative decision-making.",
+  ],
+  parents: [
+    { name: "Mr. Anil Chauhan", ward: "Class 11th" },
+    { name: "Ms. Pinki", ward: "Class 6th" },
+    { name: "Ms. Vaishali Chauhan", ward: "Prep Sr." },
+    { name: "Ms. Vandana Saini", ward: "Prep Jr." },
+    { name: "Mr. Suhail Asim", ward: "Nursery" },
+  ],
+  teachers: ["Ms. Sapna Saini", "Ms. Rashmi Arya", "Ms. Monika", "Mr. Himanshu"],
 };
 
 export const objectives = [
@@ -77,7 +130,7 @@ export const logoSymbols = [
   {
     name: "The Lotus",
     text: "The fourth symbol of our emblem. It stands for purity of thought, rising above one's surroundings to bloom in knowledge and virtue.",
-    color: "from-rose-400 to-rose-500",
+    color: "from-lotus-400 to-lotus-500",
   },
 ];
 
@@ -127,14 +180,17 @@ export const leaders: Leader[] = [
     slug: "principal",
     role: "Principal",
     name: "Principal, Haridwar DPS",
-    title: "Principal's Message",
+    title: "Principal’s Message",
     excerpt:
-      "Education should recognise each child's inherent potential and develop character, confidence, discipline, creativity, sensitivity and values.",
+      "Every child is born with immense potential. Education is the light that helps them discover their abilities, build their character and find their place in the world.",
     paragraphs: [
-      "Education is more than textbooks, examinations and academic achievement. It is a continuing process of building character, confidence, discipline, creativity, sensitivity and values.",
-      "At Haridwar DPS, we provide a safe, inspiring and joyful environment where students can be curious, think independently, discover their abilities and learn with confidence.",
-      "We aim for academic excellence together with holistic development. We nurture responsible, compassionate, self-reliant and principled young people who show leadership, collaboration, innovation and resilience.",
-      "I invite you to be part of this journey, where every child is valued and every dream is given wings.",
+      "Being an educator is a privilege, a responsibility and a lifelong commitment towards shaping young minds. I firmly believe that the foundation of a child’s future is built during the formative years of education. Every lesson, every experience and every encouragement received at school contributes towards shaping a child’s personality, confidence and character.",
+      "At Haridwar DPS, our vision goes beyond conventional classroom learning. We aspire to create an institution where every child gets the opportunity to explore, express, experience and excel. We believe that every child is gifted with unique abilities, and our responsibility is to recognise, nurture and bring out the best in each one of them.",
+      "This School is uniquely placed in the system of education to be the best that there is and it is our collective responsibility as students, parents, faculty and administration to realise this potential.",
+      "Committed to a promise, Haridwar DPS shall keep pace with their academic, sports and extracurricular activities and at the same time utilise a range of new opportunities. We ensure to develop in every child a strength of character so they leave Haridwar DPS as confident and capable individuals.",
+      "As Martin Luther King Jr put it, “Intelligence plus Character, that is the goal of true education.”",
+      "We place great emphasis on the holistic development of every child. Along with academic excellence, we encourage spoken English, effective communication, public speaking, creative thinking, sports, cultural activities, art, music, technology and various co-curricular experiences. We want our students to develop the confidence to speak, the curiosity to question, the courage to participate and the ability to face life’s challenges independently.",
+      "I strongly believe that a successful school is not measured only by its academic results, but by the confidence, character, values and achievements of the children it nurtures.",
     ],
   },
 ];

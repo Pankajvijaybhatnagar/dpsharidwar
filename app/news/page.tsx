@@ -17,7 +17,7 @@ export default function NewsPage() {
       <PageHero eyebrow="News & Events" title="What's happening at school" crumbs={[{ label: "News & Events" }]} image={photo(138)} />
       <section className="container-x py-20 lg:py-24">
         <Reveal>
-          <Link href={featured.href} className="group grid overflow-hidden rounded-[2.5rem] bg-navy-900 text-white lg:grid-cols-2">
+          <Link href={featured.href} className="group grid overflow-hidden rounded-lg bg-maroon-900 text-white lg:grid-cols-2">
             <div className="relative min-h-72 overflow-hidden">
               <Image src={fp.src} alt={featured.title} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
               <span className="absolute left-6 top-6 rounded-full bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-saffron-600">Featured</span>
@@ -36,15 +36,15 @@ export default function NewsPage() {
             const p = photo(n.image);
             return (
               <Reveal key={n.title} delay={(i % 3) * 0.08}>
-                <Link href={n.href} className="group flex h-full flex-col overflow-hidden rounded-[2rem] border border-cream-200 bg-white transition hover:-translate-y-1 hover:shadow-xl">
+                <Link href={n.href} className="group flex h-full flex-col overflow-hidden rounded-lg border border-sandal-200 bg-white transition hover:-translate-y-1 hover:shadow-xl">
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <Image src={p.src} alt={n.title} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-105" />
                     <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-bold uppercase tracking-widest text-saffron-600">{n.category}</span>
                   </div>
                   <div className="flex flex-1 flex-col p-7">
-                    <h3 className="font-display text-xl font-bold text-navy-900 group-hover:text-saffron-600">{n.title}</h3>
+                    <h3 className="font-display text-xl font-bold text-maroon-900 group-hover:text-saffron-600">{n.title}</h3>
                     <p className="mt-3 flex-1 text-muted">{n.text}</p>
-                    <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-navy-900">
+                    <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-maroon-900">
                       {n.href.startsWith("/gallery") ? "View photos" : "Read more"} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                     </span>
                   </div>

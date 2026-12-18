@@ -20,7 +20,7 @@ export default function MottoPage() {
 
       <section className="container-x py-20 lg:py-28">
         <Reveal>
-          <div className="relative mx-auto max-w-4xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-saffron-500 via-saffron-600 to-rose-600 px-8 py-16 text-center text-white sm:px-16">
+          <div className="relative mx-auto max-w-4xl overflow-hidden rounded-lg bg-gradient-to-br from-saffron-500 via-saffron-600 to-maroon-700 px-8 py-16 text-center text-white sm:px-16">
             <div className="absolute inset-0 bg-grain" />
             <div className="absolute -left-16 -top-16 h-64 w-64 rounded-full bg-white/10" />
             <HandHeart className="relative mx-auto h-14 w-14 text-white/90" />
@@ -34,9 +34,9 @@ export default function MottoPage() {
         <div className="mx-auto mt-20 grid max-w-5xl gap-6 md:grid-cols-3">
           {facets.map((f, i) => (
             <Reveal key={f.word} delay={i * 0.1}>
-              <div className="h-full rounded-3xl border border-cream-200 bg-white p-8 text-center">
+              <div className="h-full rounded-lg border border-sandal-200 bg-white p-8 text-center">
                 <div className="font-display text-5xl font-bold text-gold-400">{i + 1}</div>
-                <h3 className="mt-3 font-display text-2xl font-bold text-navy-900">{f.word}</h3>
+                <h3 className="mt-3 font-display text-2xl font-bold text-maroon-900">{f.word}</h3>
                 <p className="mt-2 text-muted">{f.text}</p>
               </div>
             </Reveal>

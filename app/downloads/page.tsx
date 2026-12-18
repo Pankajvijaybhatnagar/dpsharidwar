@@ -19,7 +19,7 @@ export default function DownloadsPage() {
       <section className="container-x space-y-14 py-20 lg:py-24">
         {groups.map((g) => (
           <div key={g}>
-            <h2 className="font-display text-2xl font-bold text-navy-900">{g}</h2>
+            <h2 className="font-display text-2xl font-bold text-maroon-900">{g}</h2>
             <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {downloads.filter((d) => d.category === g).map((d, i) => (
                 <Reveal key={d.title} delay={i * 0.06} y={14}>
@@ -27,13 +27,13 @@ export default function DownloadsPage() {
                     href={d.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-4 rounded-3xl border border-cream-200 bg-white p-5 transition hover:border-saffron-400 hover:shadow-lg"
+                    className="group flex items-center gap-4 rounded-lg border border-sandal-200 bg-white p-5 transition hover:border-saffron-400 hover:shadow-lg"
                   >
-                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-rose-50 text-rose-500">
+                    <span className="grid h-14 w-14 shrink-0 place-items-center rounded-md bg-saffron-100 text-saffron-600">
                       <FileText className="h-6 w-6" />
                     </span>
-                    <span className="flex-1 font-semibold text-navy-900">{d.title}</span>
-                    <span className="grid h-10 w-10 place-items-center rounded-full bg-cream-100 text-navy-800 transition group-hover:bg-saffron-500 group-hover:text-white">
+                    <span className="flex-1 font-semibold text-maroon-900">{d.title}</span>
+                    <span className="grid h-10 w-10 place-items-center rounded-full bg-sandal-100 text-maroon-800 transition group-hover:bg-saffron-500 group-hover:text-white">
                       <Download className="h-4 w-4" />
                     </span>
                   </a>

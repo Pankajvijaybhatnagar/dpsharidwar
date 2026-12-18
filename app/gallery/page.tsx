@@ -28,7 +28,7 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      <section className="bg-navy-950 py-20 text-white lg:py-28">
+      <section className="bg-maroon-950 py-20 text-white lg:py-28">
         <div className="container-x">
           <SectionHeading light eyebrow="Video Gallery" title="Watch our campus stories" />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -38,9 +38,9 @@ export default function GalleryPage() {
                   href="https://dpspherupur.com/video.php"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group block overflow-hidden rounded-[2rem] bg-white/5 ring-1 ring-white/10 transition hover:ring-gold-400/60"
+                  className="group block overflow-hidden rounded-lg bg-white/5 ring-1 ring-white/10 transition hover:ring-gold-400/60"
                 >
-                  <div className="relative grid aspect-video place-items-center bg-gradient-to-br from-navy-700 to-navy-900">
+                  <div className="relative grid aspect-video place-items-center bg-gradient-to-br from-maroon-700 to-maroon-900">
                     <div className="absolute inset-0 bg-grain" />
                     <span className="relative grid h-16 w-16 place-items-center rounded-full bg-saffron-500 shadow-[0_0_0_10px_rgba(239,138,44,0.2)] transition group-hover:scale-110 group-hover:shadow-[0_0_0_16px_rgba(239,138,44,0.15)]">
                       <Play className="ml-1 h-7 w-7 fill-white text-white" />

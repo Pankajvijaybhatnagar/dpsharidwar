@@ -4,13 +4,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, ChevronDown, LogIn, Mail, Phone, X } from "lucide-react";
+import { ChevronDown, LogIn, Mail, Menu, Phone, X } from "lucide-react";
 import Emblem from "./Emblem";
+import { EmblemBand, Om } from "./Sacred";
 import { nav, site, telHref } from "@/lib/site";
 
+/**
+ * Traditional school masthead: a verse bar, the emblem and name, and a solid
+ * red navigation bar that stays at the top of the screen while scrolling.
+ */
 export default function Header() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState<string | null>(null);
 
@@ -23,13 +27,6 @@ export default function Header() {
   }
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
   }, [open]);
 
@@ -39,167 +36,185 @@ export default function Header() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
-      <div
-        className={`mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-full border bg-white/90 pl-2 pr-2 backdrop-blur-xl transition-all duration-300 ${
-          scrolled
-            ? "h-16 border-navy-900/10 shadow-xl shadow-navy-900/10"
-            : "h-[4.5rem] border-white/70 shadow-lg shadow-navy-900/5"
-        }`}
-      >
-        <Link href="/" className="flex items-center gap-2.5 pl-1" aria-label="Haridwar DPS home">
-          <Emblem className={`shrink-0 transition-all ${scrolled ? "h-11 w-11" : "h-12 w-12"}`} uid="hdr" />
-          <div className="leading-none">
-            <div className="font-display text-lg font-extrabold tracking-tight text-navy-900 sm:text-xl">Haridwar DPS</div>
-            <div className="mt-1 text-[10px] font-bold uppercase tracking-[0.2em] text-saffron-600">Pherupur · Haridwar</div>
+    <>
+      {/* Verse bar */}
+      <div className="bg-maroon-900 text-sandal-50">
+        <div className="container-x flex min-h-9 items-center justify-between gap-4 py-1.5 text-xs">
+          <p className="flex min-w-0 items-center gap-2">
+            <Om className="text-base text-gold-400" />
+            <span className="font-deva text-[0.95rem] text-gold-300">असतो मा सद्गमय । तमसो मा ज्योतिर्गमय ।</span>
+            <span className="hidden text-white/60 lg:inline">Lead us from untruth to truth, from darkness to light.</span>
+          </p>
+          <div className="hidden shrink-0 items-center gap-5 text-white/80 md:flex">
+            <a href={telHref(site.phones[0])} className="flex items-center gap-1.5 hover:text-gold-300"><Phone className="h-3.5 w-3.5 text-gold-400" />{site.phones[0]}</a>
+            <a href={`mailto:${site.email}`} className="flex items-center gap-1.5 hover:text-gold-300"><Mail className="h-3.5 w-3.5 text-gold-400" />{site.email}</a>
+            <a href={site.links.erpLogin} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-gold-300"><LogIn className="h-3.5 w-3.5 text-gold-400" />ERP Login</a>
           </div>
-        </Link>
-
-        <nav className="hidden items-center xl:flex" aria-label="Main">
-          {nav.map((g) =>
-            g.items ? (
-              <div key={g.label} className="group relative">
-                <button
-                  className={`flex items-center gap-1 rounded-full px-3.5 py-2 text-[0.92rem] font-semibold transition hover:bg-cream-100 ${
-                    isActive(undefined, g.items) ? "text-saffron-600" : "text-navy-900"
-                  }`}
-                  aria-haspopup="true"
-                >
-                  {g.label}
-                  <ChevronDown className="h-3.5 w-3.5 transition group-hover:rotate-180" />
-                </button>
-                <div className="invisible absolute left-1/2 top-full w-80 -translate-x-1/2 translate-y-3 pt-4 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                  <div className="overflow-hidden rounded-2xl border border-navy-900/10 bg-white p-2 shadow-2xl shadow-navy-900/15">
-                    {g.items.map((it) => (
-                      <Link key={it.href} href={it.href} className="group/item flex items-center justify-between gap-3 rounded-2xl px-4 py-3 transition hover:bg-gold-200/60">
-                        <span>
-                          <span className="block text-sm font-bold text-navy-900">{it.label}</span>
-                          {it.description && <span className="block text-xs text-muted">{it.description}</span>}
-                        </span>
-                        <ArrowUpRight className="h-4 w-4 shrink-0 text-saffron-500 opacity-0 transition group-hover/item:opacity-100" />
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <Link
-                key={g.label}
-                href={g.href!}
-                className={`relative rounded-full px-3.5 py-2 text-[0.92rem] font-semibold transition hover:bg-cream-100 ${
-                  isActive(g.href) ? "text-saffron-600" : "text-navy-900"
-                }`}
-              >
-                {g.label}
-              </Link>
-            ),
-          )}
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <a
-            href={telHref(site.phones[0])}
-            className="hidden h-11 w-11 place-items-center rounded-full bg-cream-100 text-navy-900 transition hover:bg-gold-400 lg:grid"
-            aria-label={`Call ${site.phones[0]}`}
-          >
-            <Phone className="h-4 w-4" />
-          </a>
-          <a
-            href={site.links.onlineAdmission}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden h-11 items-center rounded-full bg-navy-900 px-5 text-sm font-bold text-white transition hover:bg-saffron-500 sm:inline-flex"
-          >
-            Apply Now
-          </a>
-          <button
-            onClick={() => setOpen(true)}
-            className="flex h-11 items-center gap-2 rounded-full bg-navy-900 px-4 text-sm font-bold text-white xl:hidden"
-            aria-label="Open menu"
-          >
-            <span className="flex flex-col gap-1">
-              <span className="h-0.5 w-4 rounded bg-white" />
-              <span className="h-0.5 w-3 rounded bg-gold-400" />
-            </span>
-            Menu
-          </button>
         </div>
       </div>
 
-      {/* Full-screen mobile menu */}
+      {/* Masthead */}
+      <header className="relative bg-sandal-50">
+        <div className="container-x flex items-center justify-between gap-4 py-3 sm:py-4">
+          <Link href="/" className="flex items-center gap-3 sm:gap-4" aria-label="Haridwar DPS home">
+            <Emblem className="h-16 w-16 sm:h-20 sm:w-20" />
+            <div>
+              <div className="font-display text-2xl font-bold leading-none text-maroon-800 sm:text-[2.1rem]">Haridwar DPS</div>
+              <div className="mt-1.5 font-cinzel text-[10px] font-semibold uppercase tracking-[0.22em] text-saffron-600 sm:text-xs">
+                Pherupur · Haridwar · Uttarakhand
+              </div>
+              <div className="mt-1 hidden text-xs text-muted sm:block">
+                Affiliated to CBSE, New Delhi · Aff. No. {site.cbse.affiliation} · School Code {site.cbse.schoolCode}
+              </div>
+            </div>
+          </Link>
+          <div className="hidden items-center gap-6 lg:flex">
+            <div className="text-right">
+              <div className="font-deva text-xl text-maroon-700">॥ सेवा परमो धर्मः ॥</div>
+              <div className="font-display text-base italic text-muted">{site.motto}</div>
+            </div>
+            <a
+              href={site.links.onlineAdmission}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border-2 border-maroon-700 bg-maroon-700 px-5 py-2.5 font-cinzel text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:bg-sandal-50 hover:text-maroon-700"
+            >
+              Admissions Open
+            </a>
+          </div>
+        </div>
+        <EmblemBand />
+      </header>
+
+      {/* Navigation bar */}
+      <div className="sticky top-0 z-50 bg-maroon-700 text-white shadow-md shadow-maroon-950/20">
+        <div className="container-x flex h-12 items-center justify-between">
+          <nav className="hidden h-full items-stretch xl:flex" aria-label="Main">
+            {nav.map((g) =>
+              g.items ? (
+                <div key={g.label} className="group relative">
+                  <button
+                    className={`flex h-full items-center gap-1 px-4 text-[0.95rem] font-medium transition hover:bg-maroon-800 ${
+                      isActive(undefined, g.items) ? "bg-maroon-800 text-gold-300" : ""
+                    }`}
+                    aria-haspopup="true"
+                  >
+                    {g.label}
+                    <ChevronDown className="h-3.5 w-3.5 opacity-70" />
+                  </button>
+                  <div className="invisible absolute left-0 top-full w-72 opacity-0 transition duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    <div className="border-t-4 border-gold-400 bg-sandal-50 py-2 shadow-xl shadow-maroon-950/20">
+                      {g.items.map((it) => (
+                        <Link
+                          key={it.href}
+                          href={it.href}
+                          className="block border-l-4 border-transparent px-5 py-2.5 text-maroon-900 transition hover:border-saffron-500 hover:bg-gold-200/60"
+                        >
+                          <span className="block text-sm font-semibold">{it.label}</span>
+                          {it.description && <span className="block text-xs text-muted">{it.description}</span>}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <Link
+                  key={g.label}
+                  href={g.href!}
+                  className={`flex items-center px-4 text-[0.95rem] font-medium transition hover:bg-maroon-800 ${
+                    isActive(g.href) ? "bg-maroon-800 text-gold-300" : ""
+                  }`}
+                >
+                  {g.label}
+                </Link>
+              ),
+            )}
+          </nav>
+          <span className="font-display text-lg font-semibold text-gold-300 xl:hidden">Haridwar DPS</span>
+          <div className="flex items-center gap-2">
+            <a
+              href={site.links.onlineAdmission}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden bg-gold-400 px-4 py-1.5 text-sm font-semibold text-maroon-950 transition hover:bg-white sm:inline-block"
+            >
+              Apply Online
+            </a>
+            <button
+              onClick={() => setOpen(true)}
+              className="flex items-center gap-2 border border-white/30 px-3 py-1.5 text-sm font-semibold xl:hidden"
+              aria-label="Open menu"
+            >
+              <Menu className="h-4 w-4" /> Menu
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile menu */}
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-navy-900 text-white xl:hidden"
-            initial={{ clipPath: "circle(0% at 100% 0%)" }}
-            animate={{ clipPath: "circle(150% at 100% 0%)" }}
-            exit={{ clipPath: "circle(0% at 100% 0%)" }}
-            transition={{ duration: 0.6, ease: [0.65, 0, 0.35, 1] }}
+            className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-maroon-900 text-white xl:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
           >
-            <div className="absolute inset-0 bg-grain" />
-            <div className="relative flex h-20 items-center justify-between px-5">
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
               <div className="flex items-center gap-3">
-                <Emblem className="h-11 w-11" uid="mob" />
-                <span className="font-display text-xl font-extrabold">Haridwar DPS</span>
+                <Emblem className="h-12 w-12" />
+                <span className="font-display text-2xl font-bold text-gold-300">Haridwar DPS</span>
               </div>
-              <button onClick={() => setOpen(false)} className="grid h-11 w-11 place-items-center rounded-full bg-white/10" aria-label="Close menu">
+              <button onClick={() => setOpen(false)} className="grid h-10 w-10 place-items-center border border-white/30" aria-label="Close menu">
                 <X className="h-5 w-5" />
               </button>
             </div>
-            <nav className="relative flex-1 px-5 py-4" aria-label="Mobile">
-              {nav.map((g, i) => (
-                <motion.div
-                  key={g.label}
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.15 + i * 0.05 }}
-                  className="border-b border-white/10"
-                >
+            <nav className="flex-1 px-5 py-2" aria-label="Mobile">
+              {nav.map((g) => (
+                <div key={g.label} className="border-b border-white/10">
                   {g.items ? (
                     <>
                       <button
                         onClick={() => setOpenGroup(openGroup === g.label ? null : g.label)}
-                        className="flex w-full items-center justify-between py-4 text-left font-display text-3xl font-bold"
+                        className="flex w-full items-center justify-between py-3.5 text-left font-display text-2xl font-semibold"
                         aria-expanded={openGroup === g.label}
                       >
                         {g.label}
-                        <ChevronDown className={`h-6 w-6 transition ${openGroup === g.label ? "rotate-180 text-gold-400" : ""}`} />
+                        <ChevronDown className={`h-5 w-5 transition ${openGroup === g.label ? "rotate-180 text-gold-400" : ""}`} />
                       </button>
-                      <AnimatePresence initial={false}>
-                        {openGroup === g.label && (
-                          <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} className="overflow-hidden">
-                            <div className="grid gap-1 pb-4">
-                              {g.items.map((it) => (
-                                <Link key={it.href} href={it.href} className="rounded-xl px-3 py-2 text-white/75 hover:bg-white/5 hover:text-gold-400">
-                                  {it.label}
-                                </Link>
-                              ))}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+                      {openGroup === g.label && (
+                        <div className="grid gap-1 pb-3">
+                          {g.items.map((it) => (
+                            <Link key={it.href} href={it.href} className="border-l-2 border-gold-400/50 px-3 py-2 text-white/80 hover:text-gold-300">
+                              {it.label}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
                     </>
                   ) : (
-                    <Link href={g.href!} className="block py-4 font-display text-3xl font-bold hover:text-gold-400">
+                    <Link href={g.href!} className="block py-3.5 font-display text-2xl font-semibold hover:text-gold-300">
                       {g.label}
                     </Link>
                   )}
-                </motion.div>
+                </div>
               ))}
             </nav>
-            <div className="relative space-y-3 p-5">
-              <a href={site.links.onlineAdmission} target="_blank" rel="noopener noreferrer" className="block rounded-full bg-gold-400 py-4 text-center font-bold text-navy-900">
+            <div className="space-y-3 p-5">
+              <p className="text-center font-deva text-lg text-gold-300">॥ सेवा परमो धर्मः ॥</p>
+              <a href={site.links.onlineAdmission} target="_blank" rel="noopener noreferrer" className="block bg-gold-400 py-3.5 text-center font-bold text-maroon-950">
                 Apply Online
               </a>
               <div className="grid grid-cols-3 gap-2 text-xs">
-                <a href={telHref(site.phones[0])} className="flex flex-col items-center gap-1 rounded-2xl bg-white/5 py-3"><Phone className="h-4 w-4 text-gold-400" />Call</a>
-                <a href={`mailto:${site.email}`} className="flex flex-col items-center gap-1 rounded-2xl bg-white/5 py-3"><Mail className="h-4 w-4 text-gold-400" />Email</a>
-                <a href={site.links.erpLogin} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-1 rounded-2xl bg-white/5 py-3"><LogIn className="h-4 w-4 text-gold-400" />ERP</a>
+                <a href={telHref(site.phones[0])} className="flex flex-col items-center gap-1 border border-white/15 py-3"><Phone className="h-4 w-4 text-gold-400" />Call</a>
+                <a href={`mailto:${site.email}`} className="flex flex-col items-center gap-1 border border-white/15 py-3"><Mail className="h-4 w-4 text-gold-400" />Email</a>
+                <a href={site.links.erpLogin} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-1 border border-white/15 py-3"><LogIn className="h-4 w-4 text-gold-400" />ERP</a>
               </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

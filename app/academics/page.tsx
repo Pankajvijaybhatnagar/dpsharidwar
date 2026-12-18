@@ -9,10 +9,10 @@ import { album, photo } from "@/lib/photos";
 export const metadata: Metadata = { title: "Academics", description: "CBSE curriculum, academic calendar, yearly planner and holidays at Haridwar DPS." };
 
 const stages = [
-  { name: "Pre-Primary", classes: "Nursery · LKG · UKG", text: "Play-based, joyful learning that builds language, numeracy, motor skills and confidence.", color: "from-saffron-400 to-rose-400" },
+  { name: "Pre-Primary", classes: "Nursery · LKG · UKG", text: "Play-based, joyful learning that builds language, numeracy, motor skills and confidence.", color: "from-saffron-400 to-lotus-400" },
   { name: "Primary", classes: "Classes I – V", text: "Strong foundations in literacy and numeracy through activity-based, art-integrated learning.", color: "from-gold-400 to-saffron-500" },
-  { name: "Middle", classes: "Classes VI – VIII", text: "Enquiry-led learning in science, mathematics, languages and social sciences with lab work.", color: "from-ganga-500 to-emerald-500" },
-  { name: "Secondary & Senior", classes: "Classes IX – XII", text: "Focused CBSE board-exam preparation, with Science, Commerce and Humanities streams in Classes XI–XII.", color: "from-navy-600 to-indigo-500" },
+  { name: "Middle", classes: "Classes VI – VIII", text: "Enquiry-led learning in science, mathematics, languages and social sciences with lab work.", color: "from-ganga-500 to-tulsi-500" },
+  { name: "Secondary & Senior", classes: "Classes IX – XII", text: "Focused CBSE board-exam preparation, with Science, Commerce and Humanities streams in Classes XI–XII.", color: "from-maroon-600 to-maroon-600" },
 ];
 
 const approach = [
@@ -44,11 +44,11 @@ export default function AcademicsPage() {
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {stages.map((s, i) => (
             <Reveal key={s.name} delay={i * 0.1}>
-              <div className="group h-full overflow-hidden rounded-[2rem] bg-white shadow-sm ring-1 ring-cream-200 transition hover:-translate-y-2 hover:shadow-2xl">
+              <div className="group h-full overflow-hidden rounded-lg bg-white shadow-sm ring-1 ring-sandal-200 transition hover:-translate-y-2 hover:shadow-2xl">
                 <div className={`h-2 bg-gradient-to-r ${s.color}`} />
                 <div className="p-7">
-                  <div className="font-display text-5xl font-bold text-cream-200 transition group-hover:text-saffron-100">0{i + 1}</div>
-                  <h3 className="mt-2 font-display text-2xl font-bold text-navy-900">{s.name}</h3>
+                  <div className="font-display text-5xl font-bold text-sandal-200 transition group-hover:text-saffron-100">0{i + 1}</div>
+                  <h3 className="mt-2 font-display text-2xl font-bold text-maroon-900">{s.name}</h3>
                   <div className="mt-1 text-sm font-semibold text-saffron-600">{s.classes}</div>
                   <p className="mt-4 text-sm leading-relaxed text-muted">{s.text}</p>
                 </div>
@@ -59,28 +59,28 @@ export default function AcademicsPage() {
         <Reveal className="mt-10">
           <Link
             href="/academics/secondary"
-            className="group flex flex-col items-start justify-between gap-6 rounded-[2rem] bg-navy-900 p-8 text-white transition hover:bg-navy-800 sm:flex-row sm:items-center sm:p-10"
+            className="group flex flex-col items-start justify-between gap-6 rounded-lg bg-maroon-900 p-8 text-white transition hover:bg-maroon-800 sm:flex-row sm:items-center sm:p-10"
           >
             <div>
               <div className="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">Classes IX – XII</div>
               <div className="mt-2 font-display text-3xl font-bold">Secondary &amp; Senior Secondary</div>
               <p className="mt-2 max-w-2xl text-white/65">Streams, CBSE board-exam preparation, labs and guidance for older students.</p>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-gold-400 px-6 py-3.5 font-semibold text-navy-950">
+            <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-gold-400 px-6 py-3.5 font-semibold text-maroon-950">
               Explore <ArrowUpRight className="h-4 w-4 transition group-hover:rotate-45" />
             </span>
           </Link>
         </Reveal>
       </section>
 
-      <section className="relative overflow-hidden bg-navy-950 py-20 text-white lg:py-28">
+      <section className="relative overflow-hidden bg-maroon-950 py-20 text-white lg:py-28">
         <div className="absolute inset-0 bg-grain" />
         <div className="container-x relative">
           <SectionHeading light center eyebrow="Our Approach" title="How we teach" />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {approach.map((a, i) => (
               <Reveal key={a.title} delay={i * 0.08}>
-                <div className="h-full rounded-3xl border border-white/10 bg-white/5 p-7 backdrop-blur transition hover:border-gold-400/50 hover:bg-white/10">
+                <div className="h-full rounded-lg border border-white/10 bg-white/5 p-7 transition hover:border-gold-400/50 hover:bg-white/10">
                   <a.icon className="h-9 w-9 text-gold-400" />
                   <h3 className="mt-5 font-display text-lg font-bold">{a.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-white/60">{a.text}</p>
@@ -109,17 +109,17 @@ export default function AcademicsPage() {
             const external = r.href.startsWith("http");
             const inner = (
               <>
-                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-saffron-100 text-saffron-600 transition group-hover:bg-saffron-500 group-hover:text-white">
+                <span className="grid h-14 w-14 shrink-0 place-items-center rounded-md bg-saffron-100 text-saffron-600 transition group-hover:bg-saffron-500 group-hover:text-white">
                   <r.icon className="h-6 w-6" />
                 </span>
                 <div className="flex-1">
-                  <h3 className="font-display text-xl font-bold text-navy-900">{r.title}</h3>
+                  <h3 className="font-display text-xl font-bold text-maroon-900">{r.title}</h3>
                   <p className="mt-1 text-sm text-muted">{r.text}</p>
                 </div>
                 <ArrowUpRight className="h-5 w-5 text-muted transition group-hover:rotate-45 group-hover:text-saffron-600" />
               </>
             );
-            const cls = "group flex h-full items-center gap-5 rounded-3xl border border-cream-200 bg-white p-6 transition hover:border-saffron-400 hover:shadow-xl";
+            const cls = "group flex h-full items-center gap-5 rounded-lg border border-sandal-200 bg-white p-6 transition hover:border-saffron-400 hover:shadow-xl";
             return (
               <Reveal key={r.title} delay={(i % 2) * 0.08}>
                 <div id={r.id} className="h-full scroll-mt-28">

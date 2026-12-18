@@ -1,43 +1,48 @@
 @import "tailwindcss";
 
-/* ── "Ganga Dawn" design system: a mature, academic palette ─────
-   navy    = deep academic navy      (primary dark)
-   saffron = burnt saffron           (primary accent)
-   gold    = antique gold            (secondary accent)
-   ganga   = river teal              (fresh accent)
-   plum    = slate indigo            (soft accent)
-   cream   = warm paper              (background)                */
+/* ── Design system taken from the school emblem ─────────────────────
+   maroon  = kumkum red of the conch panel   (primary, darkened for text)
+   gold    = haldi yellow of the emblem ring (primary accent)
+   saffron = the sun and the lotus flame     (warm accent)
+   ganga   = sky-blue of the lotus panel     (cool accent)
+   lotus   = pink of the motto ribbon        (soft accent)
+   sandal  = warm paper                      (background)              */
 
 @theme {
-  --color-navy-950: #08132a;
-  --color-navy-900: #0e1d3d;
-  --color-navy-800: #162b56;
-  --color-navy-700: #213b6e;
-  --color-navy-600: #33528f;
-  --color-saffron-600: #b9501b;
-  --color-saffron-500: #d9662a;
-  --color-saffron-400: #e88b55;
-  --color-saffron-100: #f8e6d9;
-  --color-gold-500: #b98c25;
-  --color-gold-400: #d6ac4b;
-  --color-gold-200: #f3e6c3;
-  --color-ganga-600: #0f6b66;
-  --color-ganga-500: #1a8a82;
-  --color-ganga-100: #d9eeeb;
-  --color-plum-500: #5a5fae;
-  --color-plum-400: #8288c9;
-  --color-plum-100: #e7e8f5;
-  --color-cream-50: #faf8f4;
-  --color-cream-100: #f3efe7;
-  --color-cream-200: #e5ddcf;
-  --color-ink: #0e1d3d;
-  --color-muted: #59617a;
+  --color-maroon-950: #22070a;
+  --color-maroon-900: #3d0b10;
+  --color-maroon-800: #5e1018;
+  --color-maroon-700: #8a1620;
+  --color-maroon-600: #b81f2b;
+  --color-saffron-600: #c9501a;
+  --color-saffron-500: #ec7a1c;
+  --color-saffron-400: #f59b45;
+  --color-saffron-100: #fdead2;
+  --color-gold-500: #c99a06;
+  --color-gold-400: #f2c20f;
+  --color-gold-300: #f8d64a;
+  --color-gold-200: #fcefb4;
+  --color-ganga-600: #14708b;
+  --color-ganga-500: #2394b3;
+  --color-ganga-100: #d8f0f6;
+  --color-tulsi-500: #5c7f3c;
+  --color-tulsi-400: #87a861;
+  --color-tulsi-100: #e7efda;
+  --color-lotus-500: #c42f74;
+  --color-lotus-400: #e0569a;
+  --color-lotus-100: #fbe2ee;
+  --color-sandal-50: #fffaf0;
+  --color-sandal-100: #fbf1dc;
+  --color-sandal-200: #eedcb3;
+  --color-ink: #1d1416;
+  --color-muted: #5f4f49;
 
-  --font-display: var(--font-bricolage), system-ui, sans-serif;
-  --font-serif: var(--font-instrument), Georgia, serif;
-  --font-sans: var(--font-dmsans), system-ui, sans-serif;
-  --font-hand: var(--font-instrument), Georgia, serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-mukta), system-ui, sans-serif;
+  --font-hand: var(--font-cormorant), Georgia, serif;
   --font-deva: var(--font-devanagari), serif;
+  --font-cinzel: var(--font-cinzel), Georgia, serif;
 
   --animate-marquee: marquee 38s linear infinite;
   --animate-marquee-rev: marquee 38s linear infinite reverse;
@@ -45,11 +50,17 @@
   --animate-marquee-slow-rev: marquee 90s linear infinite reverse;
   --animate-kenburns: kenburns 18s ease-in-out infinite alternate;
   --animate-spin-slow: spin 50s linear infinite;
+  --animate-spin-slower: spin 120s linear infinite;
+  --animate-spin-rev: spin 90s linear infinite reverse;
   --animate-float: float 6s ease-in-out infinite;
   --animate-bob: bob 4s ease-in-out infinite;
   --animate-wave: wave 14s linear infinite;
   --animate-drift: drift 28s linear infinite;
   --animate-twinkle: twinkle 2.6s ease-in-out infinite;
+  --animate-flicker: flicker 1.6s ease-in-out infinite;
+  --animate-glow: glow 4s ease-in-out infinite;
+  --animate-sway: sway 5s ease-in-out infinite;
+  --animate-petal: petal linear infinite;
 
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -79,6 +90,29 @@
     0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
     50% { transform: scale(0.75) rotate(20deg); opacity: 0.6; }
   }
+  /* A diya flame breathing in the breeze. */
+  @keyframes flicker {
+    0%, 100% { transform: scaleY(1) scaleX(1) rotate(-2deg); opacity: 1; }
+    25% { transform: scaleY(1.12) scaleX(0.92) rotate(2deg); opacity: 0.92; }
+    50% { transform: scaleY(0.94) scaleX(1.04) rotate(-1deg); opacity: 1; }
+    75% { transform: scaleY(1.08) scaleX(0.96) rotate(3deg); opacity: 0.95; }
+  }
+  @keyframes glow {
+    0%, 100% { opacity: 0.55; transform: scale(1); }
+    50% { opacity: 0.9; transform: scale(1.06); }
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-1.5deg); }
+    50% { transform: rotate(1.5deg); }
+  }
+  /* Marigold petals drifting down. */
+  @keyframes petal {
+    0% { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.9; }
+    50% { transform: translate3d(40px, 50vh, 0) rotate(200deg); }
+    90% { opacity: 0.8; }
+    100% { transform: translate3d(-30px, 112vh, 0) rotate(420deg); opacity: 0; }
+  }
 }
 
 html {
@@ -86,14 +120,20 @@ html {
 }
 
 body {
-  background: var(--color-cream-50);
+  background-color: var(--color-sandal-50);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-size: 1.0625rem;
 }
 
 ::selection {
-  background: var(--color-gold-400);
-  color: var(--color-navy-950);
+  background: var(--color-gold-300);
+  color: var(--color-maroon-950);
+}
+
+/* Classic serif headings: Cormorant needs a touch more weight and less tracking. */
+.font-display {
+  letter-spacing: -0.005em;
 }
 
 /* "font-hand" is an elegant serif italic used for small accent lines. */
@@ -101,12 +141,16 @@ body {
   font-style: italic;
 }
 
-/* Italic accents inside display headings switch to the elegant serif. */
+/* Italic accents inside display headings use the serif italic. */
 .font-display .italic,
 .font-display.italic {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: 0;
+}
+
+@utility font-cinzel {
+  font-family: var(--font-cinzel);
 }
 
 @utility container-x {
@@ -122,25 +166,51 @@ body {
   text-wrap: balance;
 }
 
+/* Fine warm speckle, like handmade paper, for dark sections. */
 @utility bg-grain {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(236, 200, 110, 0.07) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
+/* Soft dotted paper for light sections. */
 @utility bg-dots {
-  background-image: radial-gradient(rgba(14, 29, 61, 0.07) 1.2px, transparent 1.2px);
+  background-image: radial-gradient(rgba(102, 29, 31, 0.07) 1.2px, transparent 1.2px);
   background-size: 24px 24px;
+}
+
+/* Repeating eight-petal flower lattice, like a temple jali (light backgrounds). */
+@utility bg-jali {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23b5852a' stroke-opacity='0.16' stroke-width='1'%3E%3Cpath d='M36 22c4 6 4 10 0 14-4-4-4-8 0-14zM36 50c4-6 4-10 0-14-4 4-4 8 0 14zM22 36c6-4 10-4 14 0-4 4-8 4-14 0zM50 36c-6-4-10-4-14 0 4 4 8 4 14 0z'/%3E%3Ccircle cx='36' cy='36' r='2.2'/%3E%3Cpath d='M0 0l8 8M72 0l-8 8M0 72l8-8M72 72l-8-8'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='72' cy='0' r='5'/%3E%3Ccircle cx='0' cy='72' r='5'/%3E%3Ccircle cx='72' cy='72' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
+}
+
+/* The same lattice in gold for dark (maroon) backgrounds. */
+@utility bg-jali-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23ecc86e' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M36 22c4 6 4 10 0 14-4-4-4-8 0-14zM36 50c4-6 4-10 0-14-4 4-4 8 0 14zM22 36c6-4 10-4 14 0-4 4-8 4-14 0zM50 36c-6-4-10-4-14 0 4 4 8 4 14 0z'/%3E%3Ccircle cx='36' cy='36' r='2.2'/%3E%3Cpath d='M0 0l8 8M72 0l-8 8M0 72l8-8M72 72l-8-8'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='72' cy='0' r='5'/%3E%3Ccircle cx='0' cy='72' r='5'/%3E%3Ccircle cx='72' cy='72' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
 }
 
 @utility bg-mandala {
   background-image:
-    radial-gradient(circle at center, transparent 0 38%, rgba(255, 201, 60, 0.16) 38.5% 39%, transparent 39.5%),
-    radial-gradient(circle at center, transparent 0 58%, rgba(255, 201, 60, 0.12) 58.5% 59%, transparent 59.5%),
-    radial-gradient(circle at center, transparent 0 78%, rgba(255, 201, 60, 0.09) 78.5% 79%, transparent 79.5%);
+    radial-gradient(circle at center, transparent 0 38%, rgba(236, 200, 110, 0.18) 38.5% 39%, transparent 39.5%),
+    radial-gradient(circle at center, transparent 0 58%, rgba(236, 200, 110, 0.13) 58.5% 59%, transparent 59.5%),
+    radial-gradient(circle at center, transparent 0 78%, rgba(236, 200, 110, 0.09) 78.5% 79%, transparent 79.5%);
 }
 
+/* Dawn over the Ganga: a warm saffron sky for page headers. */
 @utility bg-sunrise {
-  background: linear-gradient(180deg, #e6ecf7 0%, #eef0f4 35%, #f6e9d9 72%, #f7ecd2 100%);
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 38%, rgba(255, 226, 168, 0.85), transparent 70%),
+    linear-gradient(180deg, #fbf1e1 0%, #fae5c8 40%, #f6d3a6 78%, #f3c793 100%);
+}
+
+/* Temple arch (mehrab) shape for framed photos. */
+@utility arch {
+  border-radius: 50% 50% 1.75rem 1.75rem / 34% 34% 1.75rem 1.75rem;
+}
+
+@utility arch-tall {
+  border-radius: 999px 999px 1.5rem 1.5rem;
 }
 
 @utility text-outline {
@@ -148,9 +218,26 @@ body {
   -webkit-text-stroke: 1.5px currentColor;
 }
 
+/* Gold leaf text for headings on dark backgrounds. */
+@utility text-gilded {
+  background: linear-gradient(180deg, #fbe7ae 0%, #ecc86e 45%, #c9932f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 @utility prose-school {
-  & p { margin-block: 1rem; line-height: 1.85; color: var(--color-muted); font-size: 1.07rem; }
+  & p { margin-block: 1rem; line-height: 1.85; color: var(--color-muted); font-size: 1.1rem; }
   & p:first-child { margin-top: 0; }
+  & p:first-child::first-letter {
+    float: left;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 3.6em;
+    line-height: 0.85;
+    padding: 0.08em 0.12em 0 0;
+    color: var(--color-saffron-600);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -160,4 +247,16 @@ body {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* The emblem band: the four diamond panels of the school emblem
+   (conch red, sun yellow, lotus sky-blue, lamp black) repeated as a border. */
+@utility band-emblem {
+  background-color: var(--color-sandal-50);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='22' viewBox='0 0 80 22'%3E%3Cpath d='M10 3l8 8-8 8-8-8z' fill='%23b81f2b'/%3E%3Cpath d='M30 3l8 8-8 8-8-8z' fill='%23f2c20f' stroke='%23c99a06' stroke-width='.8'/%3E%3Cpath d='M50 3l8 8-8 8-8-8z' fill='%232394b3'/%3E%3Cpath d='M70 3l8 8-8 8-8-8z' fill='%231d1416'/%3E%3Ccircle cx='20' cy='11' r='1.4' fill='%23c99a06'/%3E%3Ccircle cx='40' cy='11' r='1.4' fill='%23c99a06'/%3E%3Ccircle cx='60' cy='11' r='1.4' fill='%23c99a06'/%3E%3Ccircle cx='80' cy='11' r='1.4' fill='%23c99a06'/%3E%3Ccircle cx='0' cy='11' r='1.4' fill='%23c99a06'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: 80px 22px;
+  border-block: 3px double var(--color-gold-500);
+  height: 30px;
 }

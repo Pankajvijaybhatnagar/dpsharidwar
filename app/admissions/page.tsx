@@ -26,10 +26,10 @@ export default function AdmissionsPage() {
           {admissionSteps.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.12}>
               <div className="relative text-center">
-                <span className="relative mx-auto grid h-20 w-20 place-items-center rounded-full bg-navy-900 font-display text-3xl font-bold text-gold-400 ring-8 ring-cream-50">
+                <span className="relative mx-auto grid h-20 w-20 place-items-center rounded-full bg-maroon-900 font-display text-3xl font-bold text-gold-400 ring-8 ring-sandal-50">
                   {i + 1}
                 </span>
-                <h3 className="mt-6 font-display text-xl font-bold text-navy-900">{s.title}</h3>
+                <h3 className="mt-6 font-display text-xl font-bold text-maroon-900">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
               </div>
             </Reveal>
@@ -41,7 +41,7 @@ export default function AdmissionsPage() {
         </Reveal>
       </section>
 
-      <section className="bg-cream-100 py-20 lg:py-28">
+      <section className="bg-sandal-100 py-20 lg:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <SectionHeading eyebrow="Admission Rules" title="Please read before registering" />
@@ -49,7 +49,7 @@ export default function AdmissionsPage() {
           </div>
           <div className="space-y-6">
             <Reveal>
-              <div className="rounded-[2rem] bg-navy-900 p-8 text-white">
+              <div className="rounded-lg bg-maroon-900 p-8 text-white">
                 <FileCheck2 className="h-10 w-10 text-gold-400" />
                 <h3 className="mt-5 font-display text-2xl font-bold">Documents Required</h3>
                 <ul className="mt-6 space-y-4">
@@ -62,17 +62,17 @@ export default function AdmissionsPage() {
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <div className="rounded-[2rem] bg-gradient-to-br from-saffron-500 to-saffron-600 p-8 text-white">
+              <div className="rounded-lg bg-gradient-to-br from-saffron-500 to-saffron-600 p-8 text-white">
                 <h3 className="font-display text-2xl font-bold">LKG / UKG Admissions</h3>
                 <p className="mt-3 text-white/85">Admission to LKG and UKG is through observation and interaction. There is no written test for our youngest learners.</p>
               </div>
             </Reveal>
             <Reveal delay={0.15}>
-              <div className="rounded-[2rem] border border-cream-200 bg-white p-8">
-                <h3 className="font-display text-xl font-bold text-navy-900">Admission Helpline</h3>
+              <div className="rounded-lg border border-sandal-200 bg-white p-8">
+                <h3 className="font-display text-xl font-bold text-maroon-900">Admission Helpline</h3>
                 <div className="mt-4 space-y-2">
                   {site.phones.map((p) => (
-                    <a key={p} href={telHref(p)} className="flex items-center gap-3 font-semibold text-navy-800 hover:text-saffron-600">
+                    <a key={p} href={telHref(p)} className="flex items-center gap-3 font-semibold text-maroon-800 hover:text-saffron-600">
                       <Phone className="h-4 w-4 text-saffron-600" /> {p}
                     </a>
                   ))}

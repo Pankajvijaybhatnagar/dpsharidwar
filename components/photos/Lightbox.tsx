@@ -51,7 +51,7 @@ export default function Lightbox({
           role="dialog"
           aria-modal="true"
           aria-label={title ?? "Photo viewer"}
-          className="fixed inset-0 z-[100] flex flex-col bg-navy-950/95 backdrop-blur-md"
+          className="fixed inset-0 z-[100] flex flex-col bg-maroon-950/95 backdrop-blur-md"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -64,7 +64,7 @@ export default function Lightbox({
                 {index! + 1} / {photos.length}
               </div>
             </div>
-            <button onClick={onClose} aria-label="Close" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 transition hover:bg-white hover:text-navy-900">
+            <button onClick={onClose} aria-label="Close" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 transition hover:bg-white hover:text-maroon-900">
               <X className="h-5 w-5" />
             </button>
           </div>
@@ -87,14 +87,14 @@ export default function Lightbox({
                 <button
                   onClick={(e) => { e.stopPropagation(); go(-1); }}
                   aria-label="Previous photo"
-                  className="absolute left-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white hover:text-navy-900 sm:left-6"
+                  className="absolute left-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white hover:text-maroon-900 sm:left-6"
                 >
                   <ChevronLeft className="h-6 w-6" />
                 </button>
                 <button
                   onClick={(e) => { e.stopPropagation(); go(1); }}
                   aria-label="Next photo"
-                  className="absolute right-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white hover:text-navy-900 sm:right-6"
+                  className="absolute right-2 top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white hover:text-maroon-900 sm:right-6"
                 >
                   <ChevronRight className="h-6 w-6" />
                 </button>

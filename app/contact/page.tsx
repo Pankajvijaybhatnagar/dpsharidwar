@@ -23,9 +23,9 @@ export default function ContactPage() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {cards.map((c, i) => (
             <Reveal key={c.title} delay={i * 0.08}>
-              <div className="h-full rounded-3xl border border-cream-200 bg-white p-7 transition hover:-translate-y-1 hover:shadow-xl">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-navy-900 text-gold-400"><c.icon className="h-5 w-5" /></span>
-                <h3 className="mt-5 font-display text-xl font-bold text-navy-900">{c.title}</h3>
+              <div className="h-full rounded-lg border border-sandal-200 bg-white p-7 transition hover:-translate-y-1 hover:shadow-xl">
+                <span className="grid h-12 w-12 place-items-center rounded-md bg-maroon-900 text-gold-400"><c.icon className="h-5 w-5" /></span>
+                <h3 className="mt-5 font-display text-xl font-bold text-maroon-900">{c.title}</h3>
                 <div className="mt-2 space-y-0.5 text-sm text-muted">
                   {c.lines.map((l) =>
                     c.tel ? <a key={l} href={telHref(l)} className="block hover:text-saffron-600">{l}</a>
@@ -40,13 +40,13 @@ export default function ContactPage() {
 
         <div className="mt-14 grid gap-8 lg:grid-cols-[1.2fr_1fr]">
           <Reveal>
-            <div className="rounded-[2rem] border border-cream-200 bg-white p-8 sm:p-10">
-              <h2 className="font-display text-3xl font-bold text-navy-900">Send an enquiry</h2>
+            <div className="rounded-lg border border-sandal-200 bg-white p-8 sm:p-10">
+              <h2 className="font-display text-3xl font-bold text-maroon-900">Send an enquiry</h2>
               <p className="mb-8 mt-2 text-muted">Fill in the form and we&apos;ll get back to you.</p>
               <ContactForm />
             </div>
           </Reveal>
-          <Reveal delay={0.1} className="relative min-h-[420px] overflow-hidden rounded-[2rem] shadow-xl ring-1 ring-cream-200">
+          <Reveal delay={0.1} className="relative min-h-[420px] overflow-hidden rounded-lg shadow-xl ring-1 ring-sandal-200">
             <iframe
               title="Map to Haridwar DPS"
               src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&output=embed`}

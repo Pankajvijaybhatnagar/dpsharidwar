@@ -5,7 +5,7 @@ import { Send } from "lucide-react";
 import { site } from "@/lib/site";
 
 const field =
-  "w-full rounded-2xl border border-cream-200 bg-cream-50 px-4 py-3.5 text-ink outline-none transition placeholder:text-muted/60 focus:border-saffron-500 focus:bg-white focus:ring-4 focus:ring-saffron-500/10";
+  "w-full rounded-md border border-sandal-200 bg-sandal-50 px-4 py-3.5 text-ink outline-none transition placeholder:text-muted/60 focus:border-saffron-500 focus:bg-white focus:ring-4 focus:ring-saffron-500/10";
 
 export default function ContactForm() {
   const [sent, setSent] = useState(false);
@@ -29,19 +29,19 @@ export default function ContactForm() {
   return (
     <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
       <label className="sm:col-span-1">
-        <span className="mb-1.5 block text-sm font-semibold text-navy-900">Parent / Your name</span>
+        <span className="mb-1.5 block text-sm font-semibold text-maroon-900">Parent / Your name</span>
         <input name="name" required className={field} placeholder="Full name" />
       </label>
       <label>
-        <span className="mb-1.5 block text-sm font-semibold text-navy-900">Phone</span>
+        <span className="mb-1.5 block text-sm font-semibold text-maroon-900">Phone</span>
         <input name="phone" type="tel" required className={field} placeholder="+91" />
       </label>
       <label>
-        <span className="mb-1.5 block text-sm font-semibold text-navy-900">Email</span>
+        <span className="mb-1.5 block text-sm font-semibold text-maroon-900">Email</span>
         <input name="email" type="email" className={field} placeholder="you@example.com" />
       </label>
       <label>
-        <span className="mb-1.5 block text-sm font-semibold text-navy-900">Topic</span>
+        <span className="mb-1.5 block text-sm font-semibold text-maroon-900">Topic</span>
         <select name="topic" className={field} defaultValue="Admission">
           <option>Admission</option>
           <option>Fees</option>
@@ -52,7 +52,7 @@ export default function ContactForm() {
         </select>
       </label>
       <label className="sm:col-span-2">
-        <span className="mb-1.5 block text-sm font-semibold text-navy-900">Message</span>
+        <span className="mb-1.5 block text-sm font-semibold text-maroon-900">Message</span>
         <textarea name="message" required rows={5} className={field} placeholder="How can we help you?" />
       </label>
       <div className="flex flex-wrap items-center gap-4 sm:col-span-2">

@@ -51,7 +51,7 @@ export default function AboutPage() {
           </Reveal>
         </div>
         <Reveal x={30} y={0}>
-          <div className="sticky top-28 overflow-hidden rounded-[2rem] bg-navy-900 p-8 text-white">
+          <div className="sticky top-28 overflow-hidden rounded-lg bg-maroon-900 p-8 text-white">
             <div className="absolute inset-0 bg-grain" />
             <div className="relative flex flex-col items-center text-center">
               <Emblem className="h-40 w-40" withText uid="about" />
@@ -78,17 +78,17 @@ export default function AboutPage() {
         </Reveal>
       </section>
 
-      <section className="bg-cream-100 py-20 lg:py-28">
+      <section className="bg-sandal-100 py-20 lg:py-28">
         <div className="container-x">
           <SectionHeading center eyebrow="What Sets Us Apart" title="Learning in harmony with nature and values" />
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {highlights.map((h, i) => (
               <Reveal key={h.title} delay={i * 0.08}>
-                <div className="h-full rounded-3xl bg-white p-8 text-center shadow-sm ring-1 ring-cream-200 transition hover:-translate-y-1 hover:shadow-xl">
+                <div className="h-full rounded-lg bg-white p-8 text-center shadow-sm ring-1 ring-sandal-200 transition hover:-translate-y-1 hover:shadow-xl">
                   <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-ganga-500 to-ganga-600 text-white">
                     <h.icon className="h-7 w-7" />
                   </span>
-                  <h3 className="mt-6 font-display text-lg font-bold text-navy-900">{h.title}</h3>
+                  <h3 className="mt-6 font-display text-lg font-bold text-maroon-900">{h.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{h.text}</p>
                 </div>
               </Reveal>
@@ -97,7 +97,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-navy-950 py-20 text-white lg:py-28">
+      <section className="relative overflow-hidden bg-maroon-950 py-20 text-white lg:py-28">
         <div className="absolute inset-0 bg-grain" />
         <div className="container-x relative grid items-center gap-12 lg:grid-cols-[1fr_1.2fr]">
           <SectionHeading
@@ -111,7 +111,7 @@ export default function AboutPage() {
               {[177, 85, 172, 130].map((n, i) => {
                 const p = photo(n);
                 return (
-                  <div key={n} className={`relative aspect-[4/3] overflow-hidden rounded-2xl ring-1 ring-white/10 ${i % 2 ? "translate-y-6" : ""}`}>
+                  <div key={n} className={`relative aspect-[4/3] overflow-hidden rounded-md ring-1 ring-white/10 ${i % 2 ? "translate-y-6" : ""}`}>
                     <Image src={p.src} alt="Teachers and staff of Haridwar DPS" fill sizes="(min-width: 1024px) 30vw, 50vw" className="object-cover transition duration-700 hover:scale-105" />
                   </div>
                 );
@@ -133,9 +133,9 @@ export default function AboutPage() {
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {explore.map((e, i) => (
             <Reveal key={e.href} delay={i * 0.06}>
-              <Link href={e.href} className="group flex items-center justify-between rounded-3xl border border-cream-200 bg-white p-6 transition hover:border-navy-900 hover:bg-navy-900">
+              <Link href={e.href} className="group flex items-center justify-between rounded-lg border border-sandal-200 bg-white p-6 transition hover:border-maroon-900 hover:bg-maroon-900">
                 <div>
-                  <div className="font-display text-xl font-bold text-navy-900 group-hover:text-white">{e.title}</div>
+                  <div className="font-display text-xl font-bold text-maroon-900 group-hover:text-white">{e.title}</div>
                   <div className="text-sm text-muted group-hover:text-white/60">{e.text}</div>
                 </div>
                 <ArrowUpRight className="h-6 w-6 text-saffron-600 transition group-hover:rotate-45 group-hover:text-gold-400" />

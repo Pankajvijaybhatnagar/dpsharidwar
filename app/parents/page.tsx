@@ -5,7 +5,9 @@ import { ZoneLayout, ZoneSection } from "@/components/ZoneLayout";
 import { Button, CheckList, CtaBand, Note, PageHero } from "@/components/ui";
 import { album, photo } from "@/lib/photos";
 import PhotoGrid from "@/components/photos/PhotoGrid";
-import { duplicateDocs, feeRules, parentGuidelines, tcRules } from "@/lib/content";
+import { duplicateDocs, feeRules, parentGuidelines, pta, tcRules } from "@/lib/content";
+import PtaCommittee from "@/components/PtaCommittee";
+import { Corners, Divider } from "@/components/Sacred";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Parent Zone", description: "Guidelines for parents, fee rules, PTA, transfer certificate and transport information at Haridwar DPS." };
@@ -13,7 +15,7 @@ export const metadata: Metadata = { title: "Parent Zone", description: "Guidelin
 const sections = [
   { id: "guidelines", label: "Guidelines for Parents" },
   { id: "fees", label: "Fee Rules" },
-  { id: "pta", label: "Parent Teacher Association" },
+  { id: "pta", label: "Parent-Teacher Association" },
   { id: "tc", label: "TC & Withdrawals" },
   { id: "transport", label: "Transport" },
 ];
@@ -40,10 +42,10 @@ export default function ParentsPage() {
               { when: "20th – 30th", fee: "₹150 late fee", tone: "bg-saffron-100 text-saffron-600" },
             ].map((t, i) => (
               <Reveal key={t.when} delay={i * 0.08}>
-                <div className="rounded-3xl border border-cream-200 bg-white p-6">
+                <div className="rounded-lg border border-sandal-200 bg-white p-6">
                   <span className={`inline-grid h-11 w-11 place-items-center rounded-xl ${t.tone}`}><IndianRupee className="h-5 w-5" /></span>
                   <div className="mt-4 text-sm font-medium text-muted">{t.when}</div>
-                  <div className="font-display text-2xl font-bold text-navy-900">{t.fee}</div>
+                  <div className="font-display text-2xl font-bold text-maroon-900">{t.fee}</div>
                 </div>
               </Reveal>
             ))}
@@ -52,19 +54,25 @@ export default function ParentsPage() {
           <div className="mt-6"><Note>{feeRules.note}</Note></div>
         </ZoneSection>
 
-        <ZoneSection id="pta" eyebrow="Community" title="Parent Teacher Association">
+        <ZoneSection id="pta" eyebrow="Community" title="Parent-Teacher Association">
           <Reveal>
-            <div className="rounded-[2rem] bg-gradient-to-br from-navy-800 to-navy-900 p-8 text-white sm:p-10">
-              <p className="text-lg leading-relaxed text-white/80">
-                The PTA brings parents and teachers together as equal partners in education. Through regular
-                interaction, the association supports the academic, emotional and social growth of every child and
-                helps strengthen the school community.
-              </p>
-              <p className="mt-4 text-sm text-gold-400">For PTA membership and meeting details, please contact the school office.</p>
+            <div className="relative border-4 border-double border-gold-400 bg-maroon-800 p-8 text-white sm:p-10">
+              <div className="absolute inset-0 bg-jali-dark" />
+              <Corners className="text-gold-400/60" />
+              <div className="relative">
+                <p className="font-display text-3xl font-bold italic leading-snug text-gold-200">“{pta.tagline}”</p>
+                <p className="mt-3 font-cinzel text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">{pta.subline}</p>
+                <Divider className="mt-5 w-40 text-gold-400" />
+                <div className="mt-5 space-y-4 text-lg leading-relaxed text-white/85">
+                  {pta.paragraphs.map((p) => <p key={p}>{p}</p>)}
+                </div>
+              </div>
             </div>
           </Reveal>
+          <h3 className="mt-10 font-display text-2xl font-bold text-maroon-900">PTA Committee</h3>
+          <div className="-mt-6"><PtaCommittee /></div>
           <div className="mt-10">
-            <h3 className="font-display text-2xl font-bold text-navy-900">Parent–Teacher Meeting</h3>
+            <h3 className="font-display text-2xl font-bold text-maroon-900">Parent–Teacher Meeting</h3>
             <p className="mt-2 text-muted">{album("ptm").text}</p>
             <div className="mt-6">
               <PhotoGrid photos={album("ptm").photos} title="Parent–Teacher Meeting" limit={6} cols="columns-2 md:columns-3" />
@@ -74,10 +82,10 @@ export default function ParentsPage() {
 
         <ZoneSection id="tc" eyebrow="Records" title="Transfer Certificate & Withdrawals">
           <CheckList items={tcRules} />
-          <div className="mt-8 overflow-hidden rounded-3xl border border-cream-200 bg-white">
+          <div className="mt-8 overflow-hidden rounded-lg border border-sandal-200 bg-white">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[560px] text-left text-sm">
-                <thead className="bg-navy-900 text-white">
+                <thead className="bg-maroon-900 text-white">
                   <tr>
                     {["Document", "Fee", "Issued", "Requirements"].map((h) => (
                       <th key={h} className="px-5 py-4 font-semibold">{h}</th>
@@ -86,8 +94,8 @@ export default function ParentsPage() {
                 </thead>
                 <tbody>
                   {duplicateDocs.map((d) => (
-                    <tr key={d.item} className="border-t border-cream-200 align-top">
-                      <td className="px-5 py-4 font-semibold text-navy-900">{d.item}</td>
+                    <tr key={d.item} className="border-t border-sandal-200 align-top">
+                      <td className="px-5 py-4 font-semibold text-maroon-900">{d.item}</td>
                       <td className="px-5 py-4 font-semibold text-saffron-600">{d.fee}</td>
                       <td className="px-5 py-4 text-muted">{d.time}</td>
                       <td className="px-5 py-4 text-muted">{d.needs}</td>
@@ -101,8 +109,8 @@ export default function ParentsPage() {
 
         <ZoneSection id="transport" eyebrow="Safe Commute" title="Transport">
           <Reveal>
-            <div className="flex flex-col gap-6 rounded-[2rem] border border-cream-200 bg-white p-8 sm:flex-row sm:items-center">
-              <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-saffron-500 text-white"><Bus className="h-8 w-8" /></span>
+            <div className="flex flex-col gap-6 rounded-lg border border-sandal-200 bg-white p-8 sm:flex-row sm:items-center">
+              <span className="grid h-16 w-16 shrink-0 place-items-center rounded-md bg-saffron-500 text-white"><Bus className="h-8 w-8" /></span>
               <div className="flex-1">
                 <p className="leading-relaxed text-muted">
                   School transport is available for students from Haridwar and the surrounding areas. For routes,

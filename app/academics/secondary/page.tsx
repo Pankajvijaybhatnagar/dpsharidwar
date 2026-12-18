@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 };
 
 const streamTone = [
-  { card: "bg-navy-900 text-white", chip: "bg-white/10 text-gold-400", sub: "text-white/70", rule: "border-white/10", dot: "bg-gold-400" },
-  { card: "bg-white text-navy-900 ring-1 ring-cream-200", chip: "bg-saffron-100 text-saffron-600", sub: "text-muted", rule: "border-cream-200", dot: "bg-saffron-500" },
+  { card: "bg-maroon-900 text-white", chip: "bg-white/10 text-gold-400", sub: "text-white/70", rule: "border-white/10", dot: "bg-gold-400" },
+  { card: "bg-white text-maroon-900 ring-1 ring-sandal-200", chip: "bg-saffron-100 text-saffron-600", sub: "text-muted", rule: "border-sandal-200", dot: "bg-saffron-500" },
   { card: "bg-ganga-600 text-white", chip: "bg-white/10 text-white", sub: "text-white/75", rule: "border-white/15", dot: "bg-gold-400" },
 ];
 
@@ -39,7 +39,7 @@ export default function SecondaryPage() {
 
       {/* Key facts */}
       <section className="container-x -mt-2 pt-16">
-        <div className="grid overflow-hidden rounded-3xl bg-navy-900 text-white sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid overflow-hidden rounded-lg bg-maroon-900 text-white sm:grid-cols-2 lg:grid-cols-4">
           {[
             { k: "Board", v: "CBSE, New Delhi", s: `Affiliation No. ${site.cbse.affiliation}` },
             { k: "Classes", v: "IX – XII", s: "Secondary & Senior Secondary" },
@@ -65,13 +65,13 @@ export default function SecondaryPage() {
         <div className="mt-14 grid gap-6 lg:grid-cols-2">
           {secondaryStages.map((s, i) => (
             <Reveal key={s.name} delay={i * 0.1}>
-              <article className="relative h-full overflow-hidden rounded-3xl border border-cream-200 bg-white p-8 sm:p-10">
-                <span className="absolute -right-4 -top-8 font-display text-[9rem] font-bold leading-none text-cream-100">
+              <article className="relative h-full overflow-hidden rounded-lg border border-sandal-200 bg-white p-8 sm:p-10">
+                <span className="absolute -right-4 -top-8 font-display text-[9rem] font-bold leading-none text-sandal-100">
                   {i === 0 ? "IX–X" : "XI–XII"}
                 </span>
                 <div className="relative">
                   <div className="text-sm font-bold uppercase tracking-[0.18em] text-saffron-600">{s.classes}</div>
-                  <h3 className="mt-2 font-display text-3xl font-bold text-navy-900">{s.name}</h3>
+                  <h3 className="mt-2 font-display text-3xl font-bold text-maroon-900">{s.name}</h3>
                   <p className="mt-4 leading-relaxed text-muted">{s.text}</p>
                   <ul className="mt-6 space-y-3">
                     {s.points.map((p) => (
@@ -91,7 +91,7 @@ export default function SecondaryPage() {
       </section>
 
       {/* Journey */}
-      <section className="relative overflow-hidden bg-navy-950 py-20 text-white lg:py-28">
+      <section className="relative overflow-hidden bg-maroon-950 py-20 text-white lg:py-28">
         <div className="absolute inset-0 bg-grain" />
         <div className="container-x relative">
           <SectionHeading light center eyebrow="The Journey" title="From Class IX to higher education" />
@@ -101,8 +101,8 @@ export default function SecondaryPage() {
               <Reveal key={j.step} delay={i * 0.1}>
                 <li className="relative text-center">
                   <span
-                    className={`relative mx-auto grid h-16 w-16 place-items-center rounded-full font-display text-xl font-bold ring-8 ring-navy-950 ${
-                      j.step === "X" || j.step === "XII" ? "bg-gold-400 text-navy-950" : "bg-navy-800 text-white"
+                    className={`relative mx-auto grid h-16 w-16 place-items-center rounded-full font-display text-xl font-bold ring-8 ring-maroon-950 ${
+                      j.step === "X" || j.step === "XII" ? "bg-gold-400 text-maroon-950" : "bg-maroon-800 text-white"
                     }`}
                   >
                     {j.step}
@@ -132,9 +132,9 @@ export default function SecondaryPage() {
             const t = streamTone[i];
             return (
               <Reveal key={s.name} delay={i * 0.1}>
-                <article className={`flex h-full flex-col rounded-3xl p-8 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-navy-900/15 ${t.card}`}>
+                <article className={`flex h-full flex-col rounded-lg p-8 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-maroon-900/15 ${t.card}`}>
                   <div className="flex items-start justify-between">
-                    <span className={`grid h-14 w-14 place-items-center rounded-2xl ${t.chip}`}>
+                    <span className={`grid h-14 w-14 place-items-center rounded-md ${t.chip}`}>
                       <Icon name={s.icon} className="h-7 w-7" />
                     </span>
                     <span className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${t.chip}`}>{s.tag}</span>
@@ -175,7 +175,7 @@ export default function SecondaryPage() {
       </section>
 
       {/* Exams */}
-      <section className="bg-cream-100 py-20 lg:py-28">
+      <section className="bg-sandal-100 py-20 lg:py-28">
         <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.2fr]">
           <div>
             <SectionHeading
@@ -183,7 +183,7 @@ export default function SecondaryPage() {
               title={<>Prepared, step by <span className="italic text-saffron-500">step</span></>}
               text="A structured cycle of assessment builds confidence well before the CBSE Board Examinations."
             />
-            <Reveal className="mt-8 rounded-3xl bg-navy-900 p-7 text-white">
+            <Reveal className="mt-8 rounded-lg bg-maroon-900 p-7 text-white">
               <div className="flex items-center gap-4">
                 <span className="font-display text-5xl font-bold text-gold-400">75%</span>
                 <p className="text-sm text-white/70">
@@ -195,12 +195,12 @@ export default function SecondaryPage() {
           <ol className="space-y-4">
             {assessments.map((a, i) => (
               <Reveal key={a.name} delay={i * 0.08} y={16}>
-                <li className="flex gap-5 rounded-3xl border border-cream-200 bg-white p-6">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-saffron-100 font-display text-lg font-bold text-saffron-600">
+                <li className="flex gap-5 rounded-lg border border-sandal-200 bg-white p-6">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-saffron-100 font-display text-lg font-bold text-saffron-600">
                     {i + 1}
                   </span>
                   <div>
-                    <h3 className="font-display text-xl font-bold text-navy-900">{a.name}</h3>
+                    <h3 className="font-display text-xl font-bold text-maroon-900">{a.name}</h3>
                     <p className="mt-1 text-muted">{a.text}</p>
                   </div>
                 </li>
@@ -216,9 +216,9 @@ export default function SecondaryPage() {
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {labs.map((l, i) => (
             <Reveal key={l.name} delay={i * 0.08}>
-              <div className="h-full rounded-3xl border border-cream-200 bg-white p-7 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-navy-900/10">
+              <div className="h-full rounded-lg border border-sandal-200 bg-white p-7 transition hover:-translate-y-1 hover:shadow-xl hover:shadow-maroon-900/10">
                 <l.icon className="h-8 w-8 text-saffron-500" />
-                <h3 className="mt-5 font-display text-lg font-bold text-navy-900">{l.name}</h3>
+                <h3 className="mt-5 font-display text-lg font-bold text-maroon-900">{l.name}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{l.text}</p>
               </div>
             </Reveal>
@@ -232,10 +232,10 @@ export default function SecondaryPage() {
             { icon: GraduationCap, title: "Values for life", text: "Our motto, Service Before Self, shapes young adults of character as well as achievement." },
           ].map((g, i) => (
             <Reveal key={g.title} delay={i * 0.1}>
-              <div className="flex h-full gap-5 rounded-3xl bg-gold-200/50 p-7">
+              <div className="flex h-full gap-5 rounded-lg bg-gold-200/50 p-7">
                 <g.icon className="h-8 w-8 shrink-0 text-gold-500" />
                 <div>
-                  <h3 className="font-display text-xl font-bold text-navy-900">{g.title}</h3>
+                  <h3 className="font-display text-xl font-bold text-maroon-900">{g.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{g.text}</p>
                 </div>
               </div>
@@ -247,11 +247,11 @@ export default function SecondaryPage() {
       {/* Admission to XI */}
       <section className="container-x">
         <Reveal>
-          <div className="grid items-center gap-8 rounded-3xl border border-cream-200 bg-white p-8 sm:p-12 lg:grid-cols-[1fr_auto]">
+          <div className="grid items-center gap-8 rounded-lg border border-sandal-200 bg-white p-8 sm:p-12 lg:grid-cols-[1fr_auto]">
             <div className="flex gap-5">
               <CalendarCheck className="h-10 w-10 shrink-0 text-saffron-500" />
               <div>
-                <h2 className="font-display text-3xl font-bold text-navy-900">Admission to Class XI</h2>
+                <h2 className="font-display text-3xl font-bold text-maroon-900">Admission to Class XI</h2>
                 <p className="mt-2 max-w-2xl text-muted">
                   Admissions are open up to Class XI. Registration does not guarantee admission. Seats are confirmed after
                   the written test / interaction and subject to availability.{" "}
